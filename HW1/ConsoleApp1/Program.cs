@@ -125,15 +125,7 @@ namespace VendingMachine
 
                             if (tempBalance >= selectedProduct.Price)
                             {
-                                if (selectedProduct.Quantity > 0)
-                                {
-                                    selectedProduct.Quantity--;
-                                }
-                                else
-                                {
-                                    Console.WriteLine("Ошибка: Товар закончился");
-                                    break;
-                                }
+                                selectedProduct.Quantity--;
 
                                 decimal change = tempBalance - selectedProduct.Price;
                                 totalBalance += selectedProduct.Price;
