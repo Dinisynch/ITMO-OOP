@@ -29,7 +29,7 @@ namespace VendingMachine
         private static List<Product> products = new List<Product>
         {
             new Product("Кола", 80, 5),
-            new Product("Чипсы", 65, 3),
+            new Product("Чипсы", 65, 0),
             new Product("Шоколад", 45, 7),
             new Product("Вода", 30, 10)
         };
@@ -74,7 +74,7 @@ namespace VendingMachine
 
                         if (decimal.TryParse(Console.ReadLine(), out decimal coin))
                         {
-                            if (coin == 0) return;
+                            if (coin == 0) continue;
 
                             if (acceptedCoins.Contains(coin))
                             {
@@ -104,7 +104,7 @@ namespace VendingMachine
                         if (tempBalance == 0)
                         {
                             Console.WriteLine("Ошибка: Сначала пополните баланс");
-                            return;
+                            break;
                         }
 
                         DisplayProducts();
@@ -113,14 +113,14 @@ namespace VendingMachine
 
                         if (int.TryParse(Console.ReadLine(), out int choice) && choice >= 0 && choice <= products.Count)
                         {
-                            if (choice == 0) return;
+                            if (choice == 0) continue;
 
                             Product selectedProduct = products[choice - 1];
 
                             if (!selectedProduct.IsAvailable())
                             {
                                 Console.WriteLine("Ошибка: Товар отсутствует");
-                                return;
+                                break;
                             }
 
                             if (tempBalance >= selectedProduct.Price)
@@ -132,7 +132,7 @@ namespace VendingMachine
                                 else
                                 {
                                     Console.WriteLine("Ошибка: Товар закончился");
-                                    return;
+                                    break;
                                 }
 
                                 decimal change = tempBalance - selectedProduct.Price;
@@ -181,7 +181,7 @@ namespace VendingMachine
                         if (password != "12345")
                         {
                             Console.WriteLine("Отказано в доступе");
-                            return;
+                            break;
                         }
 
                         string schoice2;
@@ -211,13 +211,10 @@ namespace VendingMachine
                                         if (amount < 0)
                                         {
                                             Console.WriteLine("Ошибка: Сумма должна быть положительной");
-                                            return;
+                                            break;
                                         }
-                                        if (amount == 0)
-                                        {
-                                            Console.WriteLine("Операции отменена");
-                                            return;
-                                        }
+                                        if (amount == 0) continue;
+
                                         if (amount <= totalBalance)
                                         {
                                             totalBalance -= amount;
@@ -264,21 +261,21 @@ namespace VendingMachine
                                     if (string.IsNullOrWhiteSpace(name))
                                     {
                                         Console.WriteLine("Ошибка: Название не может быть пустым");
-                                        return;
+                                        break;
                                     }
 
                                     Console.Write("Введите цену товара: ");
                                     if (!decimal.TryParse(Console.ReadLine(), out decimal price) || price <= 0)
                                     {
                                         Console.WriteLine("Ошибка: Введите корректную цену");
-                                        return;
+                                        break;
                                     }
 
                                     Console.Write("Введите количество товара: ");
                                     if (!int.TryParse(Console.ReadLine(), out int quantity) || quantity < 0)
                                     {
                                         Console.WriteLine("Ошибка: Введите корректное количество");
-                                        return;
+                                        break;
                                     }
 
                                     products.Add(new Product(name, price, quantity));
